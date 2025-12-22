@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hust.soict.dsai.aims.screen.controller.CartScreenController">
+
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="Options">
+                    <MenuItem text="Exit" onAction="#onExit"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox spacing="10" style="-fx-padding: 10;">
+                <Label text="Filter:"/>
+                <TextField fx:id="tfFilter" promptText="Enter id or title..." />
+
+                <RadioButton fx:id="rbById" text="By ID" toggleGroup="$filterGroup" selected="true"/>
+                <RadioButton fx:id="rbByTitle" text="By Title" toggleGroup="$filterGroup"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Items:"/>
+                <Label fx:id="lblNumberOfItems" text="0"/>
+
+                <Label text="Total:"/>
+                <Label fx:id="lblTotalCost" text="0.00 $"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblMedia">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="colTitle" text="Title" prefWidth="320"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="180"/>
+                <TableColumn fx:id="colCost" text="Cost" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-padding: 10;">
+            <Button fx:id="btnRemove" text="Remove" onAction="#onRemove"/>
+            <Button fx:id="btnPlay" text="Play" onAction="#onPlay"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnPlaceOrder" text="Place Order" onAction="#onPlaceOrder"/>
+        </HBox>
+    </bottom>
+</BorderPane>
