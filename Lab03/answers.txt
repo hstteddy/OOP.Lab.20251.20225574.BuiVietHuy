@@ -1,18 +1,11 @@
-1) If you create a constructor method to build a DVD by title then create a constructor method to build a DVD by category. Does JAVA allow you to do this?
-- No, Java does not allow it if both constructors have the same parameter list type.
-- Example: DigitalVideoDisc(String title) and DigitalVideoDisc(String category) are considered the same signature because both take one String parameter.
-- Java overloading is determined by parameter types/number/order, not by parameter names.
+1: If you create a constructor to build a DVD by title, then create another constructor to build a DVD by category. Does Java allow this?
+- Answer: No. Java distinguishes constructors by their parameter list (number/types). If both constructors take a single String, they have the same signature, so Java will report a duplicate constructor error.
 
-2) Is JAVA a Pass by Value or a Pass by Reference programming language?
-- Java is pass-by-value.
-- For objects, Java passes a copy of the reference (not the object itself and not pass-by-reference).
+2: Is Java pass-by-value or pass-by-reference?
+- Answer: Java is pass-by-value. When you pass an object to a method, Java passes a copy of the reference (not the object itself).
 
-3) After the call of swap(jungleDVD, cinderellaDVD) why does the title of these two objects still remain?
-- Because swap() only swaps the local copies of the references inside the method.
-- The original references in main() are not changed (pass-by-value), so jungleDVD and cinderellaDVD still point to their original objects.
-- Therefore, their titles remain the same after swap().
+3: After calling swap(jungleDVD, cinderellaDVD), why do the titles of the two objects remain unchanged?
+- Answer: The swap method only swaps the local copies of references inside the method. The original references in main are not changed, so the two objects keep their original titles.
 
-4) After the call of changeTitle(jungleDVD, cinderellaDVD.getTitle()) why is the title of the JungleDVD changed?
-- Because changeTitle() modifies the state (field) of the object that jungleDVD references.
-- Even though the reference is passed by value, it still points to the same object, so calling setTitle(...) updates the object itself.
-- Therefore, the updated title is visible outside the method.
+4: After calling changeTitle(jungleDVD, cinderellaDVD.getTitle()), why is the title of jungleDVD changed?
+- Answer: Because changeTitle modifies the same object that jungleDVD refers to. Updating the object’s field (title) affects the object outside the method as well.
