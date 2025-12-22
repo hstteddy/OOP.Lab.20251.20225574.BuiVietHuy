@@ -1,96 +1,73 @@
 package hust.soict.dsai.aims.cart;
 
-import hust.soict.dsai.aims.media.DigitalVideoDisc;
+import java.util.ArrayList;
+import hust.soict.dsai.aims.media.Media;
 
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED = 20;
 
-    private DigitalVideoDisc[] itemsOrdered = new DigitalVideoDisc[MAX_NUMBERS_ORDERED];
-    private int qtyOrdered = 0;
+    private ArrayList<Media> itemsOrdered = new ArrayList<>();
 
-    public void addDigitalVideoDisc(DigitalVideoDisc disc) {
-        if (disc == null) return;
-
-        if (qtyOrdered < MAX_NUMBERS_ORDERED) {
-            itemsOrdered[qtyOrdered] = disc;
-            qtyOrdered++;
-
-            if (qtyOrdered == MAX_NUMBERS_ORDERED) {
-                System.out.println("The disc has been added. The cart is almost full!");
-            } else {
-                System.out.println("The disc has been added.");
-            }
-        } else {
-            System.out.println("The cart is full. Cannot add more discs.");
-        }
+    public ArrayList<Media> getItemsOrdered() {
+        return itemsOrdered;
     }
 
-    public void addDigitalVideoDisc(DigitalVideoDisc dvd1, DigitalVideoDisc dvd2) {
-        addDigitalVideoDisc(dvd1);
-        addDigitalVideoDisc(dvd2);
-    }
+    public void addMedia(Media media) {
+        if (media == null) return;
 
-    public void addDigitalVideoDisc(DigitalVideoDisc[] dvdList) {
-        if (dvdList == null) return;
-        for (DigitalVideoDisc dvd : dvdList) {
-            addDigitalVideoDisc(dvd);
-        }
-    }
-
-    public void removeDigitalVideoDisc(DigitalVideoDisc disc) {
-        if (disc == null) return;
-
-        int idx = -1;
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i] == disc) {
-                idx = i;
-                break;
-            }
-        }
-
-        if (idx == -1) {
-            System.out.println("Disc not found in cart.");
+        if (itemsOrdered.size() >= MAX_NUMBERS_ORDERED) {
+            System.out.println("The cart is full. Cannot add more items.");
             return;
         }
 
-        for (int j = idx; j < qtyOrdered - 1; j++) {
-            itemsOrdered[j] = itemsOrdered[j + 1];
+        if (itemsOrdered.contains(media)) {
+            System.out.println("This item is already in the cart.");
+            return;
         }
-        itemsOrdered[qtyOrdered - 1] = null;
-        qtyOrdered--;
 
-        System.out.println("The disc has been removed.");
+        itemsOrdered.add(media);
+        System.out.println("The item has been added.");
+    }
+
+    public void removeMedia(Media media) {
+        if (media == null) return;
+
+        if (itemsOrdered.remove(media)) {
+            System.out.println("The item has been removed.");
+        } else {
+            System.out.println("Item not found in cart.");
+        }
     }
 
     public float totalCost() {
         float total = 0.0f;
-        for (int i = 0; i < qtyOrdered; i++) {
-            total += itemsOrdered[i].getCost();
-        }
+        for (Media m : itemsOrdered) total += m.getCost();
         return total;
     }
 
     public void printCart() {
         System.out.println("\n***********************CART***********************");
         System.out.println("Ordered Items:");
-        for (int i = 0; i < qtyOrdered; i++) {
-            System.out.println((i + 1) + ". " + itemsOrdered[i].toString());
+        for (int i = 0; i < itemsOrdered.size(); i++) {
+            System.out.println((i + 1) + ". " + itemsOrdered.get(i).toString());
         }
         System.out.println("Total cost: " + totalCost());
         System.out.println("***************************************************");
     }
 
-    public DigitalVideoDisc searchByID(int id) {
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i].getId() == id) return itemsOrdered[i];
+    public Media searchById(int id) {
+        for (Media m : itemsOrdered) {
+            if (m.getId() == id) return m;
         }
         return null;
     }
 
-    public DigitalVideoDisc searchByTitle(String title) {
+    public Media searchByTitle(String title) {
         if (title == null) return null;
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i].isMatch(title)) return itemsOrdered[i];
+        String key = title.trim().toLowerCase();
+        for (Media m : itemsOrdered) {
+            String t = m.getTitle();
+            if (t != null && t.toLowerCase().contains(key)) return m;
         }
         return null;
     }

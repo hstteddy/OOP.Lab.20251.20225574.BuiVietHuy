@@ -1,95 +1,46 @@
 package hust.soict.dsai.aims.media;
 
-public class DigitalVideoDisc {
+public class DigitalVideoDisc extends Disc implements Playable {
     private static int nbDigitalVideoDiscs = 0;
 
-    private int id;
-    private String title;
-    private String category;
-    private String director;
-    private int length;
-    private float cost;
+    private static int nextId() {
+        return ++nbDigitalVideoDiscs;
+    }
 
     public DigitalVideoDisc() {
-        nbDigitalVideoDiscs++;
-        this.id = nbDigitalVideoDiscs;
+        super(nextId(), null, null, 0.0f, null, 0);
     }
 
     public DigitalVideoDisc(String title) {
-        nbDigitalVideoDiscs++;
-        this.id = nbDigitalVideoDiscs;
-        this.title = title;
+        super(nextId(), title, null, 0.0f, null, 0);
     }
 
     public DigitalVideoDisc(String title, String category, float cost) {
-        nbDigitalVideoDiscs++;
-        this.id = nbDigitalVideoDiscs;
-        this.title = title;
-        this.category = category;
-        this.cost = cost;
+        super(nextId(), title, category, cost, null, 0);
     }
 
     public DigitalVideoDisc(String title, String category, String director, int length, float cost) {
-        nbDigitalVideoDiscs++;
-        this.id = nbDigitalVideoDiscs;
-        this.title = title;
-        this.category = category;
-        this.director = director;
-        this.length = length;
-        this.cost = cost;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public String getDirector() {
-        return director;
-    }
-
-    public int getLength() {
-        return length;
-    }
-
-    public float getCost() {
-        return cost;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
-    public void setDirector(String director) {
-        this.director = director;
-    }
-
-    public void setLength(int length) {
-        this.length = length;
-    }
-
-    public void setCost(float cost) {
-        this.cost = cost;
+        super(nextId(), title, category, cost, director, length);
     }
 
     public boolean isMatch(String title) {
-        if (title == null || this.title == null) return false;
-        return this.title.toLowerCase().contains(title.toLowerCase());
+        if (title == null || getTitle() == null) return false;
+        return getTitle().toLowerCase().contains(title.toLowerCase());
+    }
+
+    @Override
+    public void play() {
+        if (getLength() <= 0) {
+            System.out.println("Cannot play DVD: " + getTitle());
+            return;
+        }
+        System.out.println("Playing DVD: " + getTitle());
+        System.out.println("DVD length: " + getLength());
     }
 
     @Override
     public String toString() {
-        return "DVD - " + id + " - " + title + " - " + category + " - " + director + " - " + length + ": " + cost + " $";
+        return "DVD - " + getId() + " - " + getTitle() + " - " + getCategory()
+                + " - " + getDirector() + " - " + getLength() + ": " + getCost() + " $";
     }
 }
