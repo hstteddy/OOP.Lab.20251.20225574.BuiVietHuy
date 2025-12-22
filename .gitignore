@@ -1,0 +1,11 @@
+.metadata/
+.settings/
+.recommenders/
+.project
+.classpath
+bin/
+target/
+*.class
+.DS_Store
+Thumbs.db
+**/bin/
